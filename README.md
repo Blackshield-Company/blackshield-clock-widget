@@ -11,7 +11,7 @@ A gothic medieval clock widget for Android. Blackletter time, a blood-red divide
 - Transparent background — your wallpaper shows through
 - **Bulletproof rendering:** the clock face is drawn to a bitmap inside the app and handed to the launcher as a plain `ImageView` — no custom-font RemoteViews, no "Problem loading widget"
 - Minute-accurate self-rescheduling tick; recovers on time/timezone/date changes
-- Zero permissions, zero services, ~34 KB
+- No internet access, no services, about 100 KB. The only permissions are exact alarms (for the minute tick) and boot completed (to restart it after a reboot)
 
 ## Install
 
@@ -31,7 +31,7 @@ Requires Android SDK (compileSdk 36), JDK 17+, Gradle 8.10+. Output: `app/build/
 
 ## Design canon
 
-Part of the **Blackshield** theme family (see [cachyos-blackshield](https://github.com/Blackshield-Company/cachyos-blackshield) for the full Linux desktop livery):
+Part of the **Blackshield** theme family (see [omarchy-blackshield](https://github.com/Blackshield-Company/omarchy-blackshield) for the full Linux desktop theme):
 
 | Token | Value |
 |---|---|
