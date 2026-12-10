@@ -1,0 +1,20 @@
+Time, written in bone and blood.
+
+Blackshield Clock is a gothic home-screen widget in the Blackshield canon: the hour in bone-white blackletter, a single blood-red line, the date in cold steel. Rendered with the bundled Pirata One typeface, so it looks the same on every launcher.
+
+THE CRAFT
+- Bitmap-rendered face: gothic time, blood divider, letterspaced steel date
+- Ticks once a minute, survives reboots and timezone changes
+- Resizable 4x2 widget that fits any grid, transparent so your wallpaper shows through
+- Follows your system 12-hour or 24-hour setting
+- Tiny: about 100 KB
+
+NO INTERNET. NO ACCOUNTS. NO ADS. NO TRACKING.
+The app has no internet permission at all and collects no data.
+
+ABOUT "ALARMS & REMINDERS"
+For a clock that flips exactly on the minute, Android needs you to allow "Alarms & reminders" for this app. Android 14 and newer leave it off by default. If it is off, the widget still works but may lag a little after the phone has been idle. Open the app and tap the red banner to jump straight to that setting.
+
+Pairs with Blackshield Icons for the full dark-steel home screen.
+
+Pay once. It's yours. No subscriptions, ever.

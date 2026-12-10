@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
-    <!-- USE_EXACT_ALARM: auto-granted at install (no user prompt), API 33+. -->
-    <uses-permission android:name="android.permission.USE_EXACT_ALARM" />
-    <!-- Fallback for API 31–32 behavior / OEM differences. -->
+    <!-- Minute tick. User-controlled ("Alarms & reminders"); the widget falls back to
+         inexact alarms when it isn't granted. Not USE_EXACT_ALARM: Google Play restricts
+         that one to alarm, timer and calendar apps. -->
     <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
 
@@ -30,6 +30,7 @@
                 <action android:name="android.intent.action.TIME_SET" />
                 <action android:name="android.intent.action.DATE_CHANGED" />
                 <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+                <action android:name="android.app.action.SCHEDULE_EXACT_ALARM_PERMISSION_STATE_CHANGED" />
                 <action android:name="android.intent.action.BOOT_COMPLETED" />
             </intent-filter>
             <meta-data

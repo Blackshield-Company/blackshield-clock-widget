@@ -1,0 +1,4 @@
+First Google Play release.
+- Minute tick now uses the user-controlled "Alarms & reminders" setting instead of the auto-granted exact-alarm permission.
+- If it is off, the widget falls back to inexact ticks and the app shows a one-tap shortcut to the setting.
+- Targets Android 16 (API 36).

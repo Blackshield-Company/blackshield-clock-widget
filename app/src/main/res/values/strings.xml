@@ -2,4 +2,5 @@
 <resources>
     <string name="app_name">Blackshield Clock</string>
     <string name="widget_description">Blackshield Mercenary clock — gothic time, blood-red divide, steel-gray date.</string>
+    <string name="exact_alarm_banner">Minute-accurate ticks are off. Tap to allow Alarms &amp; reminders.</string>
 </resources>

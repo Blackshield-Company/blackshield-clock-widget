@@ -19,12 +19,12 @@ A gothic medieval clock widget for Android. Blackletter time, a blood-red divide
 2. Sideload it (allow "install unknown apps" when prompted)
 3. Long-press home screen → **Widgets** → **Blackshield Clock** → drag to the field
 
-**Recommended:** Settings → Apps → Blackshield Clock → **Alarms & reminders** → Allow. Android 14+ denies exact alarms by default; without it the widget falls back to inexact ticks and may lag a minute after deep doze.
+**Recommended:** Settings → Apps → Blackshield Clock → **Alarms & reminders** → Allow (or open the app and tap the red banner). Android 14+ denies exact alarms by default; without it the widget falls back to inexact ticks and may lag a minute after deep doze.
 
 ## Build
 
 ```bash
-gradle assembleDebug
+./gradlew assembleDebug testDebugUnitTest
 ```
 
 Requires Android SDK (compileSdk 36), JDK 17+, Gradle 8.10+. Output: `app/build/outputs/apk/debug/app-debug.apk`.

@@ -1,6 +1,6 @@
 # Privacy Policy — Blackshield Clock
 
-**Effective date:** September 11, 2026
+**Effective date:** December 10, 2026
 
 ## The short version
 
@@ -13,8 +13,10 @@ system clock. That is the entire app.
 - **No network access** — no internet permission, no connections, ever.
 - **No personal data** — no accounts, analytics, telemetry, crash reporting,
   or advertising IDs.
-- **Alarms & reminders (exact alarm)** — used solely to wake the widget once
-  per minute so the clock ticks on time. No alarm data leaves the device.
+- **Alarms & reminders (exact alarm)** — optional, and controlled by you in
+  Android settings. Used solely to wake the widget once per minute so the clock
+  ticks on time. If you leave it off, the widget still works with less precise
+  ticks. No alarm data leaves the device.
 - **Boot receiver** — restarts the minute tick after your phone reboots.
 
 ## Third parties

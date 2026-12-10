@@ -14,7 +14,6 @@ import android.text.format.DateFormat;
 import android.widget.RemoteViews;
 
 import java.text.SimpleDateFormat;
-import java.util.Calendar;
 import java.util.Date;
 import java.util.Locale;
 
@@ -29,6 +28,10 @@ import java.util.Locale;
 public class BlackshieldWidget extends AppWidgetProvider {
 
     private static final String ACTION_TICK = "com.synthalorian.clockwidget.TICK";
+
+    /** AlarmManager.ACTION_SCHEDULE_EXACT_ALARM_PERMISSION_STATE_CHANGED (API 31+), as a literal so older SDKs link. */
+    private static final String ACTION_EXACT_ALARM_PERMISSION_CHANGED =
+            "android.app.action.SCHEDULE_EXACT_ALARM_PERMISSION_STATE_CHANGED";
 
     private static final int COLOR_TIME = 0xFFE8E6E3;  // bone white
     private static final int COLOR_BLOOD = 0xFFC1121F; // the blood line
@@ -51,7 +54,8 @@ public class BlackshieldWidget extends AppWidgetProvider {
                 || Intent.ACTION_TIME_CHANGED.equals(action)
                 || Intent.ACTION_DATE_CHANGED.equals(action)
                 || Intent.ACTION_TIMEZONE_CHANGED.equals(action)
-                || Intent.ACTION_BOOT_COMPLETED.equals(action)) {
+                || Intent.ACTION_BOOT_COMPLETED.equals(action)
+                || ACTION_EXACT_ALARM_PERMISSION_CHANGED.equals(action)) {
             AppWidgetManager mgr = AppWidgetManager.getInstance(context);
             int[] ids = mgr.getAppWidgetIds(
                     new android.content.ComponentName(context, BlackshieldWidget.class));
@@ -123,26 +127,46 @@ public class BlackshieldWidget extends AppWidgetProvider {
         return bmp;
     }
 
+    /** Whether the minute tick can currently be scheduled exactly (always true below Android 12). */
+    static boolean canTickExactly(Context context) {
+        AlarmManager am = (AlarmManager) context.getSystemService(Context.ALARM_SERVICE);
+        boolean granted = android.os.Build.VERSION.SDK_INT < ExactAlarmPolicy.FIRST_SDK_WITH_EXACT_ALARM_GATE
+                || am.canScheduleExactAlarms();
+        return ExactAlarmPolicy.chooseMode(android.os.Build.VERSION.SDK_INT, granted)
+                == ExactAlarmPolicy.MODE_EXACT;
+    }
+
+    /** Redraws every placed widget and re-arms the tick. Used by the app screen after the user changes the permission. */
+    static void refresh(Context context) {
+        AppWidgetManager mgr = AppWidgetManager.getInstance(context);
+        int[] ids = mgr.getAppWidgetIds(
+                new android.content.ComponentName(context, BlackshieldWidget.class));
+        if (ids.length > 0) {
+            BlackshieldWidget w = new BlackshieldWidget();
+            w.renderAll(context, mgr, ids);
+            w.scheduleNextMinute(context);
+        }
+    }
+
     private void scheduleNextMinute(Context context) {
         AlarmManager am = (AlarmManager) context.getSystemService(Context.ALARM_SERVICE);
-        Calendar next = Calendar.getInstance();
-        next.add(Calendar.MINUTE, 1);
-        next.set(Calendar.SECOND, 0);
-        next.set(Calendar.MILLISECOND, 300);
+        long triggerAt = ExactAlarmPolicy.nextTickMillis(System.currentTimeMillis());
         PendingIntent pi = tickIntent(context);
-        // USE_EXACT_ALARM is declared in the manifest (auto-granted at install),
-        // so the exact path should always succeed. Keep the runtime check anyway:
-        // the user can still revoke Alarms & reminders on Android 14+.
-        boolean canExact = android.os.Build.VERSION.SDK_INT < 31 || am.canScheduleExactAlarms();
-        if (canExact) {
-            am.setExactAndAllowWhileIdle(AlarmManager.RTC, next.getTimeInMillis(), pi);
-        } else {
-            // Exact-alarm permission revoked — degrade to inexact and tell the user
-            // to re-enable Settings → Apps → Blackshield Clock → Alarms & reminders.
+        // SCHEDULE_EXACT_ALARM is user-controlled (Settings -> Apps -> Special app access ->
+        // Alarms & reminders) and is denied by default on Android 14+. If we don't hold it,
+        // fall back to an inexact alarm: the clock still ticks, it just may lag after deep doze.
+        // PreviewActivity offers the user a shortcut to the settings page.
+        if (canTickExactly(context)) {
             try {
-                am.setAndAllowWhileIdle(AlarmManager.RTC, next.getTimeInMillis(), pi);
-            } catch (SecurityException ignored) { }
+                am.setExactAndAllowWhileIdle(AlarmManager.RTC, triggerAt, pi);
+                return;
+            } catch (SecurityException revokedMidFlight) {
+                // Permission was revoked between the check and the call: degrade below.
+            }
         }
+        try {
+            am.setAndAllowWhileIdle(AlarmManager.RTC, triggerAt, pi);
+        } catch (SecurityException ignored) { }
     }
 
     private PendingIntent tickIntent(Context context) {
